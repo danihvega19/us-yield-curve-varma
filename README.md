@@ -35,7 +35,7 @@ The R workflow follows a rigorous multivariate time series modeling pipeline:
 6. **Residual Diagnostics:**
    * Multivariate Ljung-Box portmanteau test (`mq`, up to 12 lags) to verify the absence of serial autocorrelation in the residuals.
    * Univariate $t$-tests to confirm zero-mean innovations.
-7. **Forecasting & Confidence Intervals:** Multi-step ahead forecasting for $h = 1, 2, 3$ months with **95% confidence bands** ($\hat{y}_{T}(h) \pm 1.96 \cdot \hat{\sigma}_{T}(h)$) and direct comparison against actual out-of-sample realizations.
+7. **Forecasting & Confidence Intervals:** Multi-step ahead forecasting for $h = 1, 2, 3$ months with **95% confidence bands** ($`\hat{r}_{T+h|T} \pm 1.96 \cdot \hat{\sigma}_{T+h|T}`$) and direct comparison against actual out-of-sample realizations.
 
 ## 🗂️ Repository Structure
 
