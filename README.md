@@ -21,7 +21,7 @@ Data are retrieved directly from the Federal Reserve Economic Data (**FRED**) da
 | `DGS2` | `Bono2A` | 2-Year Treasury Constant Maturity Rate | Belly / Medium-term |
 | `DGS10` | `Bono10A` | 10-Year Treasury Constant Maturity Rate | Long-end |
 
-To operate within a stationary framework, estimation is performed on **monthly first differences** ($\Delta y_t = y_t - y_{t-1}$), representing monthly yield changes in percentage points.
+To operate within a stationary framework, estimation is performed on **monthly first differences** ($\Delta r_t = r_t - r_{t-1}$), representing monthly yield changes in percentage points.
 
 ## ⚙️ Econometric Methodology
 
@@ -42,8 +42,7 @@ The R workflow follows a rigorous multivariate time series modeling pipeline:
 ```text
 ├── README.md                              # Main project documentation
 ├── Modelización_Curva_de_Tipos_EEUU.R     # End-to-end R script (data, estimation, diagnostics & forecast)
-├── figures/                               # (Optional) Time series, residual diagnostics, and forecast plots
-└── docs/                                  # (Optional) Full undergraduate thesis document (in Spanish)
+└── figures/                               # Time series, residual diagnostics, and forecast plots
 ```
 
 ## 🚀 Getting Started
@@ -78,6 +77,6 @@ install.packages(c("quantmod", "xts", "MTS", "lmtest", "sandwich"))
 
 ## 👤 Author
 
-**[Your Full Name]**
-* [LinkedIn](https://www.linkedin.com/in/your-profile)
-* [GitHub](https://github.com/your-username)
+**Daniel Hernández Vega**
+* [LinkedIn](https://www.linkedin.com/in/your-profile](https://www.linkedin.com/in/daniel-hern%C3%A1ndez-vega-624773386)
+* [GitHub](https://github.com/danihvega19)
