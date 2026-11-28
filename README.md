@@ -21,7 +21,11 @@ Data are retrieved directly from the Federal Reserve Economic Data (**FRED**) da
 | `DGS2` | `Yield_2Y` | 2-Year Treasury Constant Maturity Rate | Belly / Medium-term |
 | `DGS10` | `Yield_10Y` | 10-Year Treasury Constant Maturity Rate | Long-end |
 
+![U.S. Treasury Yield Curve Nodes in Levels](figures/01_yield_curve_levels.png)
+
 To operate within a stationary framework, estimation is performed on **monthly first differences** ($\Delta r_t = r_t - r_{t-1}$), representing monthly yield changes in percentage points.
+
+![Stationary Monthly Yield Changes](figures/02_yield_curve_diff.png)
 
 ## ⚙️ Econometric Methodology
 
@@ -35,6 +39,9 @@ The R workflow follows a modular multivariate time series modeling pipeline:
 6. **Residual Diagnostics:**
    * Multivariate Ljung-Box portmanteau test (`mq`, up to 12 lags) to verify the absence of serial autocorrelation in the residuals.
    * Zero-mean $t$-tests across all series residuals to confirm unbiased innovations.
+
+![VARMA(1,1) Residual Diagnostics](figures/03_residual_diagnostics.png)
+
 7. **Forecasting, Evaluation & Benchmark Comparison:** Multi-step ahead forecasting for $h = 1, 2, 3$ months with **95% confidence bands** ($`\hat{r}_{T+h\vert{}T} \pm 1.96 \cdot \hat{\sigma}_{T+h\vert{}T}`$), out-of-sample error metrics (`RMSE`, `MAE`, and 95% CI hit counts), and comparison against a zero-change benchmark in first differences (equivalent to a random walk in levels).
 
 ## 📈 Out-of-Sample Evaluation ($h = 3$ Months)
@@ -49,6 +56,8 @@ Comparing the $\text{VARMA}(1,1)$ model against a zero-change benchmark ($\hat{y
 
 * **Short-end (`Yield_3M`):** The $\text{VARMA}(1,1)$ outperforms the zero-change benchmark in both `RMSE` (`0.0380` vs. `0.0535`) and `MAE` (`0.0367` vs. `0.0467`), capturing short-term dynamics more effectively than a no-change rule.
 * **Medium- and long-end (`Yield_2Y`, `Yield_10Y`):** The naive zero-change benchmark remains competitive over this short 3-month window, reflecting the higher sensitivity of intermediate and long maturities to shifting rate expectations and macroeconomic surprises.
+
+![Out-of-Sample Forecast Evaluation](figures/04_out_of_sample_forecast.png)
 
 ## 🗂️ Repository Structure
 
