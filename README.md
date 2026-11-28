@@ -78,5 +78,5 @@ install.packages(c("quantmod", "xts", "MTS", "lmtest", "sandwich"))
 ## 👤 Author
 
 **Daniel Hernández Vega**
-* [LinkedIn]([https://www.linkedin.com/in/daniel-hern%C3%A1ndez-vega-624773386])
+* [LinkedIn](https://www.linkedin.com/in/daniel-hern%C3%A1ndez-vega-624773386)
 * [GitHub](https://github.com/danihvega19)
