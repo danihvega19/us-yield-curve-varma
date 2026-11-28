@@ -23,7 +23,7 @@ Data are retrieved directly from the Federal Reserve Economic Data (**FRED**) da
 
 ![U.S. Treasury Yield Curve Nodes in Levels](figures/01_yield_curve_levels.png)
 
-To operate within a stationary framework, estimation is performed on **monthly first differences** ($\Delta r_t = r_t - r_{t-1}$), representing monthly yield changes in percentage points.
+To operate within a stationary framework, estimation is performed on **monthly first differences** ($\Delta y_t = y_t - y_{t-1}$), representing monthly yield changes in percentage points.
 
 ![Stationary Monthly Yield Changes](figures/02_yield_curve_diff.png)
 
@@ -42,7 +42,7 @@ The R workflow follows a modular multivariate time series modeling pipeline:
 
 ![VARMA(1,1) Residual Diagnostics](figures/03_residual_diagnostics.png)
 
-7. **Forecasting, Evaluation & Benchmark Comparison:** Multi-step ahead forecasting for $h = 1, 2, 3$ months with **95% confidence bands** ($`\hat{r}_{T+h\vert{}T} \pm 1.96 \cdot \hat{\sigma}_{T+h\vert{}T}`$), out-of-sample error metrics (`RMSE`, `MAE`, and 95% CI hit counts), and comparison against a zero-change benchmark in first differences (equivalent to a random walk in levels).
+7. **Forecasting, Evaluation & Benchmark Comparison:** Multi-step ahead forecasting for $h = 1, 2, 3$ months with **95% confidence bands** ($`\hat{y}_{T+h\vert{}T} \pm 1.96 \cdot \hat{\sigma}_{T+h\vert{}T}`$), out-of-sample error metrics (`RMSE`, `MAE`, and 95% CI hit counts), and comparison against a zero-change benchmark in first differences (equivalent to a random walk in levels).
 
 ## 📈 Out-of-Sample Evaluation ($h = 3$ Months)
 
