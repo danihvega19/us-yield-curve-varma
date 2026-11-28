@@ -54,7 +54,7 @@ Comparing the $\text{VARMA}(1,1)$ model against a zero-change benchmark ($\hat{y
 
 ```text
 ├── README.md                  # Main project documentation
-├── us_yield_curve_varma.R     # End-to-end R script (data, estimation, diagnostics, forecast & evaluation)
+├── us-yield-curve-varma.R     # End-to-end R script (data, estimation, diagnostics, forecast & evaluation)
 └── figures/                   # Time series, residual diagnostics, and forecast plots
 ```
 
