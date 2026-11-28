@@ -78,7 +78,7 @@ install.packages(c("quantmod", "xts", "MTS", "lmtest", "sandwich"))
 
 2. Run the main script in RStudio or from your terminal:
    ```r
-   source("Yield_Curve_modeling.R")
+   source("Yield_Curve_Modeling.R")
    ```
    > *Note:* The script fetches live data directly from the public FRED API, so an active internet connection is required.
 
