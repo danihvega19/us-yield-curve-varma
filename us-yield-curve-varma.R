@@ -9,6 +9,7 @@ library(lmtest)
 library(sandwich)
 
 set.seed(123)
+save_outputs <- FALSE # Set to TRUE to export result tables to outputs/
 
 # 1. DATA RETRIEVAL AND PREPROCESSING
 yield_tickers <- c("TB3MS", "DGS2", "DGS10")
@@ -54,12 +55,19 @@ Eccm(Z_train, maxp = 3, maxq = 3)
 # 5. VARMA(1,1) MODEL ESTIMATION WITHOUT INTERCEPT
 fit_varma <- VARMA(Z_train, p = 1, q = 1, include.mean = FALSE)
 
-# 6. RESIDUAL DIAGNOSTICS (MULTIVARIATE LJUNG-BOX & ZERO-MEAN TESTS)
+# 6. RESIDUAL DIAGNOSTICS (MULTIVARIATE LJUNG-BOX, ARCH CHECK & ZERO-MEAN TESTS)
 residuals_varma <- fit_varma$residuals
 
+cat("\n--- Multivariate Ljung-Box Test on Residuals (lag = 12) ---\n")
 mq(residuals_varma, lag = 12)
 
-# Zero-mean tests on residuals for each series
+cat("\n--- Multivariate Ljung-Box Test on Squared Residuals (ARCH check, lag = 12) ---\n")
+mq(residuals_varma^2, lag = 12)
+
+cat("\n--- Estimated Innovation Covariance Matrix (Sigma) ---\n")
+print(round(fit_varma$Sigma, 6))
+
+cat("\n--- Zero-Mean t-Tests on Residuals ---\n")
 residual_t_tests <- lapply(seq_len(ncol(residuals_varma)), function(j) {
   t.test(residuals_varma[, j])
 })
@@ -126,7 +134,8 @@ mae_by_maturity  <- colMeans(abs(forecast_errors), na.rm = TRUE)
 inside_ci <- (Z_test >= ci_lower) & (Z_test <= ci_upper)
 ci_hits_by_maturity <- colSums(inside_ci, na.rm = TRUE)
 
-round(forecast_errors, 4)
+cat("\n--- Forecast Errors Matrix (Actual - Point Forecast, h = 1..3) ---\n")
+print(round(forecast_errors, 4))
 
 metrics_table <- data.frame(
   Maturity   = colnames(Z_test),
@@ -161,3 +170,41 @@ cat("\n=========================================================\n")
 cat("       VARMA(1,1) VS. ZERO-CHANGE BENCHMARK             \n")
 cat("=========================================================\n\n")
 print(comparison_table, row.names = FALSE)
+
+# Optional toggle at top of script: save_outputs <- FALSE
+
+# Build consolidated tidy table across horizons h = 1..3 and maturities
+var_names <- colnames(Z_test)
+n_h <- nrow(Z_test)
+n_k <- ncol(Z_test)
+
+detailed_results <- do.call(rbind, lapply(seq_len(n_h), function(h) {
+  data.frame(
+    Horizon       = rep(h, n_k),
+    Maturity      = var_names,
+    Actual        = as.numeric(Z_test[h, ]),
+    Forecast      = as.numeric(point_forecast[h, ]),
+    Error         = as.numeric(forecast_errors[h, ]),
+    Lower_95      = as.numeric(ci_lower[h, ]),
+    Upper_95      = as.numeric(ci_upper[h, ]),
+    In_CI_95      = as.numeric(inside_ci[h, ]),
+    stringsAsFactors = FALSE
+  )
+}))
+
+# Round only for clean console display
+detailed_display <- detailed_results
+num_cols <- c("Actual", "Forecast", "Error", "Lower_95", "Upper_95")
+detailed_display[num_cols] <- lapply(detailed_display[num_cols], round, 4)
+
+cat("\n=========================================================\n")
+cat("       CONSOLIDATED OUT-OF-SAMPLE RESULTS (h = 1..3)    \n")
+cat("=========================================================\n\n")
+print(detailed_display, row.names = FALSE)
+
+# Optional export to outputs/ without touching root directory by default
+if (isTRUE(save_outputs)) {
+  dir.create("outputs", showWarnings = FALSE, recursive = TRUE)
+  write.csv2(detailed_results, "outputs/varma11_forecast_details.csv", row.names = FALSE)
+  write.csv2(comparison_table, "outputs/varma11_benchmark_comparison.csv", row.names = FALSE)
+}
